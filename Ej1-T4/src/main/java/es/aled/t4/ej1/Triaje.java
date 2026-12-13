@@ -12,6 +12,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 
+
+
 /**
  * Servlet implementation class Triaje
  */
@@ -26,6 +28,12 @@ public class Triaje extends HttpServlet {
         // TODO Auto-generated constructor stub
     }
 
+    @Override
+    public void init() throws ServletException {
+    	if(getServletContext().getAttribute("repo") == null )
+    		getServletContext().setAttribute("repo", new PacienteRepository(getServletContext()));
+    }
+    
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
@@ -58,8 +66,53 @@ public class Triaje extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		String nombre = request.getParameter("nombre");
+		String apellidos = request.getParameter("apellidos");
+		String dni = request.getParameter("dni");
+		int prioridad = Integer.parseInt(request.getParameter("prioridad"));
+		Paciente nuevo = new Paciente(nombre,apellidos,dni);
+		nuevo.setPrioridad(prioridad);
+		
+		
+		
+		PacienteRepository repo = (PacienteRepository) getServletContext().getAttribute("repo");
+		
+		
+		boolean enRepo = false;
+		
+		for(Paciente p : repo.getPacientes()) {
+			if(p.getDni() == nuevo.getDni()) {
+				enRepo = true;
+			}
+		}
+		
+		
+		String mensaje = "";
+		if(!enRepo) {
+			repo.addPaciente(nuevo);
+			mensaje = "El pacientecon prioridad" + prioridad + " ha sido añadido con éxito.";
+			
+		} else {
+			mensaje = "El paciente ya se encuentra dentro del repositorio.";
+		}
+		
+		InputStream file = getServletContext().getResourceAsStream("/triaje.html");
+		InputStreamReader reader1 = new InputStreamReader(file);
+		BufferedReader html = new BufferedReader(reader1);
+		
+		String pagina="",linea;
+		
+		while((linea = html.readLine()) != null) {
+			pagina += linea;
+		}
+		
+		pagina = pagina.replace("<h2></h2>", "<h2>" + mensaje + "</h2>");
+		
+		response.setContentType("text/html;charset=UTF-8");
+		PrintWriter out = response.getWriter();
+		out.print(pagina);
+		out.close();
 	}
 
 }

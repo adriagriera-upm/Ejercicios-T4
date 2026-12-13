@@ -9,13 +9,22 @@ public class Paciente implements Serializable {
 	private String nombre;
 	private String apellido;
 	private String dni;
+	private int prioridad;
 	
-	public Paciente(String nombre, String apellido, String dni){
+	public Paciente(String nombre, String apellido, String dnis){
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.dni = dni;
 	}
 
+	public int getPrioridad() {
+		return prioridad;
+	}
+	
+	public void setPrioridad(int prioridad) {
+		this.prioridad = prioridad;
+	}
+	
 	public String getNombre() {
 		return nombre;
 	}
