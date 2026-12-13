@@ -10,7 +10,7 @@ import java.io.IOException;
 /**
  * Servlet implementation class Baja
  */
-@WebServlet("/Baja")
+@WebServlet("/baja")
 public class Baja extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
