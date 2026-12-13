@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
+
+<script src="validar.js"> </script>
+
 <meta charset="UTF-8">
 <title>Calculadora de IMC</title>
 </head>
@@ -8,7 +11,7 @@
 	
 	<h1 id="i1">Calculadora de tu IMC. Introduce tus datos:</h1>
 	
-	<form action="imc" method="POST" name="formulario">
+	<form action="imc" method="POST" name="formulario" onsubmit="return validar();">
 	
 	<table>
 	
