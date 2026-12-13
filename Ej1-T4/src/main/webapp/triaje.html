@@ -6,7 +6,7 @@
 
 <script>
 
-function validar(){
+function validar() {
 	
 	var dni = document.forms["formulario"]["dni"].value();
 	var formato =/^\d{8}[a-zA-Z]/;
@@ -29,7 +29,7 @@ function validar(){
 
 <h1 id="titulo">Admisión de urgencias</h1>
 
-<form action="triaje" method="POST" name="formulario" onSubmit="return validar();">
+<form action="triaje" method="POST" name="formulario" onsubmit="return validar();">
 <table>
 	<tr>
 		<td>Nombre:</td>

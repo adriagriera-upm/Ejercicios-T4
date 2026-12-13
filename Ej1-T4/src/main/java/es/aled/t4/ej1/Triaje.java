@@ -32,6 +32,7 @@ public class Triaje extends HttpServlet {
     public void init() throws ServletException {
     	if(getServletContext().getAttribute("repo") == null )
     		getServletContext().setAttribute("repo", new PacienteRepository(getServletContext()));
+    	
     }
     
 	/**
@@ -39,11 +40,15 @@ public class Triaje extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		
+		
 		InputStream file = getServletContext().getResourceAsStream("/triaje.html");
 		InputStreamReader reader1 = new InputStreamReader(file);
 		BufferedReader html = new BufferedReader(reader1);
 		
 		PacienteRepository repo = (PacienteRepository) getServletContext().getAttribute("repo");
+		
+		
 		
 		int numEspera = repo.getPacientes().size();
 		
@@ -107,7 +112,7 @@ public class Triaje extends HttpServlet {
 			pagina += linea;
 		}
 		
-		pagina = pagina.replace("<h2></h2>", "<h2>" + mensaje + "</h2>");
+		pagina = pagina.replace("<h3></h3>", "<h3>" + mensaje + "</h3>");
 		
 		response.setContentType("text/html;charset=UTF-8");
 		PrintWriter out = response.getWriter();
