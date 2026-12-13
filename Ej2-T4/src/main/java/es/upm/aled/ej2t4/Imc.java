@@ -50,6 +50,7 @@ public class Imc extends HttpServlet {
 		
 		pagina = pagina.replace("<h2></h2>", "<h2>Aún no has hecho ningún cálculo</h2>");
 		
+		response.setContentType("text/html;charset=UTF-8");
 		PrintWriter pw = response.getWriter();
 		pw.print(pagina);
 		pw.close();
@@ -59,8 +60,60 @@ public class Imc extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		HttpSession sesion = request.getSession();
+		int numCalculos = (int) sesion.getAttribute("calculos");
+		int suma = (int) sesion.getAttribute("suma");
+		
+		
+		double altura = Double.parseDouble(request.getParameter("altura"))/100;
+		
+		double peso = Double.parseDouble(request.getParameter("peso"));
+		
+		double resultado = peso/(altura*altura);
+		
+		numCalculos++;
+		suma += resultado;
+		
+		sesion.setAttribute("calculos", numCalculos);
+		sesion.setAttribute("suma",suma);
+		
+		int avg = suma/numCalculos;
+		
+		InputStream file = getServletContext().getResourceAsStream("/imc.html");
+		InputStreamReader r = new InputStreamReader(file);
+		BufferedReader br = new BufferedReader(r);
+		
+		String pagina="",linea;
+		
+		while((linea=br.readLine()) != null) {
+			pagina += linea;
+		}	
+		
+		String condicion = "";
+		
+		
+		if(resultado < 18.5) {
+			condicion = "bajo";
+			
+		} else if(resultado > 18.5 && resultado < 24.9) {
+			condicion = "normal";
+		} else if(resultado > 25 && resultado < 29.9) {
+			condicion = "sobrepeso";
+		} else if(resultado > 30) {
+			condicion = "obesidad";
+		}
+		
+		String mensaje = "IMC:" + resultado + " (" + condicion + "). Cálculo nº" + numCalculos + ". Media: " + avg + ".";;
+		
+		pagina = pagina.replace("<h2></h2>", "<h2>" + mensaje + "</h2>");
+		
+		response.setContentType("text/html;charset=UTF-8");
+		PrintWriter out = response.getWriter();
+		out.print(pagina);
+		out.close();
+		
+		
 	}
 
 }
