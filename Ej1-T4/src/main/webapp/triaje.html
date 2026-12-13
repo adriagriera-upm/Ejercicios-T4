@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Servicio de urgencias</title>
+</head>
+<body>
+
+<h1 id="titulo">Admisión de urgencias</h1>
+
+<form action="triaje" method="POST" name="formulario">
+<table>
+	<tr>
+		<td>Nombre:</td>
+		<td><input type="text" name="nombre"></td>
+	</tr>
+	<tr>
+		<td>Apellidos:</td>
+		<td><input type="text" name="apellidos"></td>
+	</tr>
+	<tr>
+		<td>DNI:</td>
+		<td><input type="text" name="dni"></td>
+	</tr>
+	<tr>
+		<td>Prioridad:</td>
+		<td>
+		<select name="prioridad">
+		<option value="1">1</option>
+		<option value="2">2</option>
+		<option value="3">3</option>
+		<option value="4">4</option>
+		<option value="5">5</option>
+		</select>
+		</td>
+	</tr>
+</table> 
+	<input type="submit" name="boton" value="Registrar">
+</form>
+<h2></h2>
+
+</body>
+</html>
