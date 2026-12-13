@@ -3,12 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <title>Servicio de urgencias</title>
+
+<script>
+
+function validar(){
+	
+	var dni = document.forms["formulario"]["dni"].value();
+	var formato =/^\d{8}[a-zA-Z]/;
+	if(!formato.test(dni)){
+		var titulo = document.getElementById("titulo");
+		titulo.innerText = "DNI erróneo";
+		titulo.style.color = "red";
+		return false;
+	}
+	return true;
+	
+}
+
+
+</script>
+
+
 </head>
 <body>
 
 <h1 id="titulo">Admisión de urgencias</h1>
 
-<form action="triaje" method="POST" name="formulario">
+<form action="triaje" method="POST" name="formulario" onSubmit="return validar();">
 <table>
 	<tr>
 		<td>Nombre:</td>
