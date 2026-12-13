@@ -96,7 +96,7 @@ public class Triaje extends HttpServlet {
 		String mensaje = "";
 		if(!enRepo) {
 			repo.addPaciente(nuevo);
-			mensaje = "El pacientecon prioridad" + prioridad + " ha sido añadido con éxito.";
+			mensaje = "El paciente con prioridad" + prioridad + " ha sido añadido con éxito.";
 			
 		} else {
 			mensaje = "El paciente ya se encuentra dentro del repositorio.";
