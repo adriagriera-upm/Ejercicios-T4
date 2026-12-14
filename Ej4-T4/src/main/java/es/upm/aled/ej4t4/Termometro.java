@@ -11,6 +11,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.PrintWriter;
 
 /**
  * Servlet implementation class Termometro
@@ -52,6 +53,11 @@ public class Termometro extends HttpServlet {
 				}
 			}
 		}
+		
+		response.setContentType("text/html;charset=UTF-8");
+		PrintWriter out = response.getWriter();
+		out.print(pagina);
+		out.flush();
 		
 	}
 
