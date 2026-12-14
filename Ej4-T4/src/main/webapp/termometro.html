@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <title>Termómetro online</title>
+<script src="validar.js"></script>
 </head>
 <body>
 
 	<h1 id='i1'>SALUDO</h1>
 	
-	<form action="termometro" method="POST" name="formulario">
+	<form action="termometro" method="POST" name="formulario" onSubmit="return validar();">
 	<table>
 		<tr>
 			<td>Nombre:</td>
