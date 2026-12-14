@@ -27,8 +27,11 @@ public class Termometro extends HttpServlet {
         // TODO Auto-generated constructor stub
     }
     
-   
-
+    @Override
+    public void init() throws ServletException {
+    	getServletContext().setAttribute("CONSULTAS",0);
+    }
+    
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
@@ -47,7 +50,7 @@ public class Termometro extends HttpServlet {
 		if(cookies != null) {
 			
 			for(Cookie c : cookies) {
-				if(c.getName() == "nombre") {
+				if(c.getName().equals("nombrepaciente")) {
 					String nombre = c.getValue();
 					pagina = pagina.replace("<h1 id='i1'>SALUDO</h1>", "<h1>Bienvenido, " + nombre + "</h1>");
 				}
@@ -65,8 +68,53 @@ public class Termometro extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		
+		String nombre = request.getParameter("nombre");
+		float temperatura = Float.parseFloat(request.getParameter("temperatura"));
+		
+		String valoracion = "";
+		
+		if (temperatura < 37.5) valoracion = "normal";
+	    else if (temperatura < 38) valoracion = "febrícula";
+	    else valoracion = "fiebre";
+		
+		Cookie nombreuser = new Cookie("nombrepaciente",nombre);
+		nombreuser.setMaxAge(30*24*60*60);
+		response.addCookie(nombreuser);
+		
+		InputStream file = getServletContext().getResourceAsStream("/termometro.html");
+		InputStreamReader reader1 = new InputStreamReader(file);
+		BufferedReader html = new BufferedReader(reader1);
+
+		String pagina = "", linea;
+		while((linea = html.readLine()) != null)
+				pagina += linea;
+		
+		int consultas = (int) getServletContext().getAttribute("CONSULTAS");
+		consultas++;
+		
+		pagina = pagina.replace("<h2></h2>", "<h2> Valoración de tu temperatura (" + temperatura + "): " + valoracion 
+				+ ".Número de consultas a la web: " + consultas + "</h2>");
+		
+		Cookie[] cookies = request.getCookies();
+		
+		if(cookies != null) {
+			
+			for(Cookie c : cookies) {
+				if(c.getName().equals("nombrepaciente")) {
+					String name = c.getValue();
+					pagina = pagina.replace("<h1 id='i1'>SALUDO</h1>", "<h1>Bienvenido, " + name + "</h1>");
+				}
+			}
+		}
+		
+		
+		getServletContext().setAttribute("CONSULTAS",consultas);
+		
+		response.setContentType("text/html;charset=UTF-8");
+		PrintWriter out = response.getWriter();
+		out.print(pagina);
+		out.flush();
 	}
 
 }
