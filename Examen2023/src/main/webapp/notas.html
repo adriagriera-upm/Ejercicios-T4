@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mis notas</title>
+<script>
+function comprobar() {
+	email = document.forms["miFormulario"]["miEmail"].value;
+	const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+	return regex.test(email);
+	}
+</script>
+</head>
+<body>
+	<h1 id="i1">Página de consulta de notas</h1>
+	
+<form action="notas" method="POST" name="formulario" onSubmit="return comprobar();">
+	<table>
+		<tr>
+			<td>Asignatura:</td>
+			<td><select name="asignatura">
+				<option></option>
+			</select> </td>
+		</tr>
+		<tr>
+			<td>Email:</td>
+			<td><input type="text" name="email"></td>
+		</tr>
+	</table>
+	<input type="submit" value="enviar">
+</form>
+</body>
+</html>
