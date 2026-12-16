@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Calculadora online</title>
+<script>
+function validar(){
+	
+	var num1 = document.forms["formulario"]["num1"].value;
+	var num2 = document.forms["formulario"]["num2"].value;
+	
+	if(!(Number.isInteger(parseInt(num1))) || !(Number.isInteger(parseInt(num2)))){
+		alert("Número incorrecto")
+		return  false;
+	}
+	
+	return false;
+}
+</script>
+</head>
+<body>
+
+<h1 id="i1">Calculadora </h1>
+
+<form action="calculadora" method="POST" name="formulario" onsubmit="return validar();">
+<table>
+	<tr>
+		<td>Número 1:</td>
+		<td><input type="text" name="num1"></td>
+	</tr>
+	<tr>
+		<td>Número 2:</td>
+		<td><input type="text" name="num2"></td>
+		
+	</tr>
+	<tr>
+		<td>Opciones:</td>
+		<td><select>
+			<option value="sumar">Sumar</option>
+			<option value="restar">Restar</option>
+		</select></td>
+	</tr>
+</table>
+<input type="submit" value="submit">
+</form>
+<h2></h2>
+</body>
+</html>
